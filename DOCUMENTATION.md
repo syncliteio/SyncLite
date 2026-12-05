@@ -926,8 +926,12 @@ log-segment-switch-duration-threshold-ms=5000
 # How often to ship completed log segments to staging storage (ms)
 log-segment-shipping-frequency-ms=5000
 
-# Page size for log segments (bytes)
-log-segment-page-size=4096
+# SQLite command-log segment page size (bytes). Omit this property to use adaptive sizing:
+# the first segment uses 512-byte pages; after each segment closes, the next uses 16 KiB
+# if the completed segment contained at least 100,000 log records, or 512 bytes otherwise.
+# This choice applies only when creating the next segment; active or recovered segments
+# are not resized, and transactions are never split. To use one fixed size instead, set:
+# log-segment-page-size=4096
 
 # Maximum number of SQL arguments inlined in the log (rest are stored separately)
 log-max-inlined-arg-count=16
