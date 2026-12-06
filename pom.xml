@@ -331,6 +331,20 @@
 					     cross-target packages and macOS packages are supplied by
 					     their respective release hosts. -->
 					<execution>
+						<id>sync-node-package-version</id>
+						<phase>package</phase>
+						<goals><goal>exec</goal></goals>
+						<configuration>
+							<skip>${effectiveSkipNodePackage}</skip>
+							<workingDirectory>${project.basedir}/synclite-logger-rust/nodejs</workingDirectory>
+							<executable>node</executable>
+							<arguments>
+								<argument>scripts/sync-release-version.js</argument>
+								<argument>${revision}</argument>
+							</arguments>
+						</configuration>
+					</execution>
+					<execution>
 						<id>install-node-package-tools</id>
 						<phase>package</phase>
 						<goals><goal>exec</goal></goals>
